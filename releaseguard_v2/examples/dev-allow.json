@@ -1,31 +1,91 @@
 {
+  "evidence_mode": "synthetic",
   "service": "checkout",
   "environment": "development",
-  "run_id": "dev-allow",
-  "commit": "demo-commit",
-  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "run_id": "12873409112-1",
+  "commit": "284af00be2bff36ed8e1a3eae4a86c04ce2d30fa",
+  "digest": "sha256:5a2a045b6179c0f1aecbed4febf70168535837e97eb8ac978a82043255c52dd9",
   "integrity": "verified",
+  "labels": {
+    "repository": "acme-retail/checkout-service",
+    "ref": "refs/heads/main",
+    "image": "ghcr.io/acme-retail/checkout:1.14.2",
+    "pipeline": "github-actions",
+    "actor": "github-actions[bot]"
+  },
   "scans": [
     {
       "tool": "trivy",
-      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "scanned_at": "2026-11-26T18:46:52.288891+00:00",
+      "digest": "sha256:5a2a045b6179c0f1aecbed4febf70168535837e97eb8ac978a82043255c52dd9",
+      "scanned_at": "2026-11-27T10:41:24.800823+00:00",
       "status": "success",
       "report": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-11-27T10:45:24.800823+00:00",
+        "ArtifactName": "ghcr.io/acme-retail/checkout:1.14.2",
+        "ArtifactType": "container_image",
+        "Metadata": {
+          "Size": 151220224,
+          "OS": {
+            "Family": "debian",
+            "Name": "12.8"
+          },
+          "ImageID": "sha256:ec230ec246aad81b859bc131e39013f0c9b4a4e8cf72f631ec2b6efc0fc5f4f3",
+          "RepoTags": [
+            "ghcr.io/acme-retail/checkout:1.14.2"
+          ],
+          "RepoDigests": [
+            "ghcr.io/acme-retail/checkout@sha256:5a2a045b6179c0f1aecbed4febf70168535837e97eb8ac978a82043255c52dd9"
+          ]
+        },
         "Results": [
           {
-            "Target": "demo-image",
+            "Target": "ghcr.io/acme-retail/checkout:1.14.2 (debian 12.8)",
+            "Class": "os-pkgs",
+            "Type": "debian",
             "Vulnerabilities": [
               {
-                "VulnerabilityID": "CVE-2099-10001",
-                "PkgName": "demo-lib",
-                "InstalledVersion": "1.0",
-                "FixedVersion": "1.1",
+                "VulnerabilityID": "CVE-2024-6387",
+                "PkgID": "openssh-client@1:9.2p1-2+deb12u2",
+                "PkgName": "openssh-client",
+                "PkgIdentifier": {
+                  "PURL": "pkg:deb/debian/openssh-client@1:9.2p1-2+deb12u2?arch=amd64&distro=debian-12.8",
+                  "UID": "20e9853851e615b7"
+                },
+                "InstalledVersion": "1:9.2p1-2+deb12u2",
+                "Status": "fixed",
+                "Layer": {
+                  "DiffID": "sha256:653d25f6c29604128aebbe582cecce11d9a199d05cb75009a8c0e6deb749eb16"
+                },
+                "SeveritySource": "nvd",
+                "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-6387",
+                "DataSource": {
+                  "ID": "debian",
+                  "Name": "Debian Security Tracker",
+                  "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+                },
+                "Title": "openssh: regreSSHion - race condition in sshd signal handler allows unauthenticated remote code execution",
+                "Description": "openssh: regreSSHion - race condition in sshd signal handler allows unauthenticated remote code execution. See the referenced advisories for affected versions and remediation.",
+                "Severity": "HIGH",
+                "CweIDs": [
+                  "CWE-364"
+                ],
+                "VendorSeverity": {
+                  "nvd": 3
+                },
                 "CVSS": {
                   "nvd": {
-                    "V3Score": 8
+                    "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                    "V3Score": 8.1
                   }
-                }
+                },
+                "References": [
+                  "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+                  "https://www.cve.org/CVERecord?id=CVE-2024-6387"
+                ],
+                "PublishedDate": "2024-07-01T13:15:01.683Z",
+                "LastModifiedDate": "2025-11-04T20:16:28.160Z",
+                "FixedVersion": "1:9.2p1-2+deb12u3"
               }
             ]
           }
@@ -34,21 +94,31 @@
     },
     {
       "tool": "semgrep",
-      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "scanned_at": "2026-11-26T18:46:52.288891+00:00",
+      "digest": "sha256:5a2a045b6179c0f1aecbed4febf70168535837e97eb8ac978a82043255c52dd9",
+      "scanned_at": "2026-11-27T10:41:24.800823+00:00",
       "status": "success",
       "report": {
+        "version": "1.177.0",
         "results": [],
-        "errors": []
+        "errors": [],
+        "paths": {
+          "scanned": [
+            "app/main.py",
+            "app/payments.py",
+            "app/cart.py",
+            "app/settings.py"
+          ]
+        },
+        "interfile_languages_used": [],
+        "skipped_rules": []
       }
     },
     {
       "tool": "gitleaks",
-      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "scanned_at": "2026-11-26T18:46:52.288891+00:00",
+      "digest": "sha256:5a2a045b6179c0f1aecbed4febf70168535837e97eb8ac978a82043255c52dd9",
+      "scanned_at": "2026-11-27T10:41:24.800823+00:00",
       "status": "success",
       "report": []
     }
-  ],
-  "evidence_mode": "synthetic"
+  ]
 }

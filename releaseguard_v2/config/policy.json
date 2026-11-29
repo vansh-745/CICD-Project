@@ -1,1 +1,13 @@
-{"version":"1.0.0","review":40,"block":75,"max_scan_age_hours":24,"max_feed_age_hours":48,"required_tools":["trivy","semgrep","gitleaks"],"decision_ttl_minutes":60}
+{
+  "version": "1.0.0",
+  "review": 40,
+  "block": 75,
+  "max_scan_age_hours": 24,
+  "max_feed_age_hours": 48,
+  "required_tools": [
+    "trivy",
+    "semgrep",
+    "gitleaks"
+  ],
+  "decision_ttl_minutes": 60
+}

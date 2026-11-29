@@ -1,13 +1,13 @@
-scenario,environment,severity,expected,severity_only,threat_aware,context_aware,risk
-isolated high severity,development,8,ALLOW,BLOCK,REVIEW,ALLOW,38.5
-public high severity,production,8,REVIEW,BLOCK,REVIEW,REVIEW,74.0
-known exploited public,production,9.8,BLOCK,BLOCK,BLOCK,BLOCK,96.9
-secret in dev,development,2,BLOCK,BLOCK,BLOCK,BLOCK,64.5
-low threat isolated,development,3,ALLOW,ALLOW,ALLOW,ALLOW,18.75
-low threat public,production,3,REVIEW,ALLOW,ALLOW,REVIEW,54.25
-severe isolated low threat,development,9.5,ALLOW,BLOCK,REVIEW,ALLOW,38.25
-severe public low threat,production,9.5,REVIEW,BLOCK,REVIEW,REVIEW,73.75
-exploited in isolated dev,development,8,REVIEW,BLOCK,BLOCK,REVIEW,56.0
-exploited in staging,staging,9.5,REVIEW,BLOCK,BLOCK,REVIEW,68.5
-high public high threat,production,9.5,BLOCK,BLOCK,BLOCK,BLOCK,96.0
-low staging low threat,staging,2,ALLOW,ALLOW,ALLOW,ALLOW,23.75
+scenario,environment,cve,cvss,epss,kev,expected,severity_only,threat_aware,context_aware,risk
+"isolated high severity, moderate threat",development,CVE-2024-6387,8.1,0.2031,False,ALLOW,BLOCK,REVIEW,ALLOW,38.8775
+"public high severity, moderate threat",production,CVE-2024-6387,8.1,0.2031,False,REVIEW,BLOCK,REVIEW,REVIEW,74.3775
+known exploited (KEV) in public production,production,CVE-2023-44487,7.5,0.9446,True,BLOCK,BLOCK,BLOCK,BLOCK,91.115
+secret committed in dev,development,CVE-2022-40897,5.9,0.0039,False,BLOCK,BLOCK,BLOCK,BLOCK,64.5
+low threat isolated,development,CVE-2022-40897,5.9,0.0039,False,ALLOW,ALLOW,ALLOW,ALLOW,27.2975
+low threat public,production,CVE-2022-40897,5.9,0.0039,False,REVIEW,ALLOW,ALLOW,REVIEW,62.7975
+"critical CVSS, isolated, low threat",development,CVE-2023-45853,9.8,0.0124,False,ALLOW,BLOCK,REVIEW,ALLOW,39.21
+"critical CVSS, public, low threat",production,CVE-2023-45853,9.8,0.0124,False,REVIEW,BLOCK,REVIEW,REVIEW,74.71
+known exploited in isolated dev,development,CVE-2023-44487,7.5,0.9446,True,REVIEW,BLOCK,BLOCK,REVIEW,55.615
+known exploited in staging,staging,CVE-2023-4863,8.8,0.4712,True,REVIEW,BLOCK,BLOCK,REVIEW,55.68
+"critical CVSS, public, elevated threat",production,CVE-2023-38545,9.8,0.2214,False,BLOCK,BLOCK,REVIEW,BLOCK,79.935
+low threat staging,staging,CVE-2022-40897,5.9,0.0039,False,ALLOW,ALLOW,ALLOW,ALLOW,35.2975

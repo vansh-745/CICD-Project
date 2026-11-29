@@ -1,2 +1,10 @@
-Executed locally: 36 pytest tests, 8 end-to-end scenarios using built Python zipapp and real HTTP gate, 12 authored research scenarios, node --check for frontend JS, bash -n for live deployment shell, parsed all 3 workflow YAML files with PyYAML BaseLoader.
-Not executed: GitHub-hosted Actions runs, actual Docker build/scan/deployment, live EPSS/KEV retrieval, live Slack notification, visual browser interaction. Docker is absent in the authoring environment. The live workflow is a lab template with versioned tool images and illustrative Semgrep rules, not a production-certified deployment.
+Executed locally (Linux, Python 3.13.18):
+- 48 pytest tests (reports/test-results.txt), including provider-mock contract tests for FIRST EPSS, CISA KEV and Slack shapes.
+- 8 end-to-end CD scenarios: Python zipapp workload built once, real HTTP gate, CLI assess/verify, local process deployment and health probe (reports/pipeline-results.json, reports/pipeline-evidence/).
+- 12 authored research scenarios over real CVE identifiers/CVSS (reports/evaluation.json, reports/scenarios.csv).
+- Live-mode adapter check: a real Semgrep 1.187.0 JSON report of demo_service/ plus a Trivy-schema report bound with scripts/build_manifest.py and assessed with RG_DEMO=0 (ALLOW, no synthetic evidence).
+- releaseguard.cli refresh against the gate's /mock FIRST EPSS and CISA KEV endpoints; scripts.notify delivered to the /mock Slack webhook.
+- Dashboard rendered in headless Google Chrome (see browser-check.txt).
+- node --check (dashboard JS), bash -n (live deploy script), YAML parse of the 3 workflows, `docker compose config` for compose.yaml and compose.demo.yaml.
+
+Not executed here: GitHub-hosted Actions runs, Docker image builds (the authoring sandbox cannot reach Docker Hub), Trivy and Gitleaks binaries, live EPSS/KEV retrieval and a real Slack workspace. The live workflow is a lab template with versioned tool images and illustrative Semgrep rules, not a production-certified deployment.

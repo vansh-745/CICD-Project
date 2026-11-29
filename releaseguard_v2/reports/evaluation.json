@@ -1,5 +1,5 @@
 {
-  "dataset": "12 authored synthetic scenarios; not independent expert labels",
+  "dataset": "12 authored scenarios over real CVE identifiers/CVSS with frozen demo EPSS; not independent expert labels",
   "n": 12,
   "metrics": {
     "severity_only": {
@@ -8,7 +8,7 @@
       "false_blocks": 6
     },
     "threat_aware": {
-      "correct": 7,
+      "correct": 6,
       "unsafe_auto_allows": 1,
       "false_blocks": 2
     },
@@ -20,8 +20,8 @@
   },
   "in_process_latency_ms": {
     "samples": 360,
-    "median": 0.221,
-    "p95": 0.446
+    "median": 0.25,
+    "p95": 0.373
   },
   "limitation": "Excludes HTTP, database, scanning, live feeds; no generalization claim."
 }

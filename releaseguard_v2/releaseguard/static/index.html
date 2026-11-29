@@ -1,1 +1,150 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReleaseGuard | Security operations</title><link rel="stylesheet" href="style.css"></head><body><aside><div class="brand"><span class="mark">◆</span> ReleaseGuard<small>SECURITY / OPERATIONS</small></div><nav><button data-view="overview" class="active">◫ &nbsp; Overview</button><button data-view="alerts">◉ &nbsp; Alerts</button><button data-view="audit">≡ &nbsp; Audit trail</button><button data-view="submit">＋ &nbsp; Assess release</button></nav><div class="sidefoot"><span class="dot"></span> Local research prototype<br><small>Context-aware release governance</small></div></aside><main><header><div><p class="eyebrow">WORKSPACE / DEVSECOPS</p><h1 id="heading">Release overview</h1><p class="muted" id="subtitle">Evidence-driven security decisions across your delivery pipeline.</p></div><form id="login"><input id="token" type="password" placeholder="API access token" aria-label="API access token" required><button>Connect</button></form></header><div id="message" role="status"></div><section id="overview"><div class="metrics" id="metrics"></div><div class="split"><article><div class="sectionhead"><div><p class="eyebrow">RELEASE ACTIVITY</p><h2>Recent assessments</h2></div><button id="refresh" class="secondary">↻ Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Service / run</th><th>Environment</th><th>Risk</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div></article><article id="detail"><p class="eyebrow">DECISION INSPECTOR</p><h2>Select a release</h2><p class="muted">Explore evidence, risk drivers and policy reasons.</p></article></div></section><section id="alerts" hidden><article><h2>Security alert queue</h2><p class="muted">Review and block events are persisted for notification delivery.</p><div id="alertlist"></div></article></section><section id="audit" hidden><article><h2>Audit integrity</h2><p id="auditstate"></p><div id="auditlist"></div></article></section><section id="submit" hidden><article><h2>Submit scanner manifest</h2><p class="muted">Use a CI token. The manifest must match the API schema and include scan evidence for the exact digest.</p><form id="submitform"><input type="file" id="manifest" accept="application/json,.json" required><button>Run assessment</button></form><pre id="result"></pre></article></section><footer>ReleaseGuard • Deterministic baseline v1 • Demonstration scores are not empirical security guarantees.</footer></main><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReleaseGuard | Release security gate</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 0l8 8-8 8-8-8z%22 fill=%22%2355dfc6%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><span class="mark">◆</span> ReleaseGuard<small>RELEASE SECURITY GATE</small></div>
+    <nav>
+      <button data-view="overview" class="active">◫ &nbsp; Overview</button>
+      <button data-view="alerts">◉ &nbsp; Alerts <span id="alertcount" class="count" hidden></span></button>
+      <button data-view="audit">≡ &nbsp; Audit trail</button>
+      <button data-view="intel">⌁ &nbsp; Threat intel</button>
+      <button data-view="policy">⚖ &nbsp; Policy &amp; context</button>
+      <button data-view="submit">＋ &nbsp; Assess release</button>
+    </nav>
+    <div class="sidefoot">
+      <div><span class="dot" id="statusdot"></span> <span id="gatestatus">Connecting…</span></div>
+      <small id="gateversion">ReleaseGuard API</small>
+      <small><a href="/docs" target="_blank" rel="noopener">API reference ↗</a></small>
+    </div>
+  </aside>
+  <main>
+    <div id="demobanner" class="banner" hidden>
+      <strong>DEMO MODE</strong> Synthetic scanner evidence and a frozen EPSS/KEV snapshot served by local provider mocks. Decisions are not real security assessments.
+    </div>
+    <header>
+      <div>
+        <p class="eyebrow">WORKSPACE / ACME-RETAIL / DEVSECOPS</p>
+        <h1 id="heading">Release overview</h1>
+        <p class="muted" id="subtitle">Evidence-driven deployment decisions across your delivery pipeline.</p>
+      </div>
+      <div class="auth">
+        <form id="login">
+          <input id="token" type="password" placeholder="API access token" aria-label="API access token" autocomplete="off" required>
+          <button>Connect</button>
+        </form>
+        <div id="demokeys" class="demokeys" hidden>
+          Demo keys:
+          <button type="button" class="link" data-key="local-read-demo-key">reader</button>
+          <button type="button" class="link" data-key="local-review-demo-key">reviewer</button>
+          <button type="button" class="link" data-key="local-ci-demo-key">ci</button>
+        </div>
+        <div id="whoami" class="muted" hidden></div>
+      </div>
+    </header>
+    <div id="message" role="status"></div>
+
+    <section id="overview">
+      <div class="metrics" id="metrics"></div>
+      <div class="split">
+        <article>
+          <div class="sectionhead">
+            <div><p class="eyebrow">RELEASE ACTIVITY</p><h2>Recent assessments</h2></div>
+            <div class="filters">
+              <select id="fstatus" aria-label="Filter by decision"><option value="">All decisions</option><option>ALLOW</option><option>REVIEW</option><option>BLOCK</option></select>
+              <select id="fenv" aria-label="Filter by environment"><option value="">All environments</option><option>development</option><option>staging</option><option>production</option></select>
+              <button id="refresh" class="secondary" type="button">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Service / run</th><th>Environment</th><th>Risk</th><th>Decision</th><th>When</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article id="detail">
+          <p class="eyebrow">DECISION INSPECTOR</p>
+          <h2>Select a release</h2>
+          <p class="muted">Explore evidence, risk drivers and policy reasons.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="alerts" hidden>
+      <article>
+        <p class="eyebrow">NOTIFICATION OUTBOX</p>
+        <h2>Security alert queue</h2>
+        <p class="muted">Every REVIEW and BLOCK decision is persisted here and delivered to Slack by <code>python -m scripts.notify</code>.</p>
+        <div id="alertlist"></div>
+      </article>
+    </section>
+
+    <section id="audit" hidden>
+      <article>
+        <p class="eyebrow">TAMPER-EVIDENT LOG</p>
+        <h2>Audit integrity</h2>
+        <p id="auditstate"></p>
+        <div id="auditlist"></div>
+      </article>
+    </section>
+
+    <section id="intel" hidden>
+      <div class="split wide-right">
+        <article>
+          <p class="eyebrow">FIRST EPSS · CISA KEV</p>
+          <h2>Threat-intelligence snapshot</h2>
+          <div id="intelmeta" class="kv"></div>
+        </article>
+        <article>
+          <p class="eyebrow">EXPLOIT PREDICTION</p>
+          <h2>Scored CVEs</h2>
+          <div class="tablewrap">
+            <table><thead><tr><th>CVE</th><th>EPSS</th><th>Percentile</th><th>KEV</th></tr></thead><tbody id="intelrows"></tbody></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="policy" hidden>
+      <div class="split wide-right">
+        <article>
+          <p class="eyebrow">VERSIONED POLICY</p>
+          <h2>Decision thresholds</h2>
+          <div id="policymeta" class="kv"></div>
+        </article>
+        <article>
+          <p class="eyebrow">ASSET CONTEXT REGISTRY</p>
+          <h2>Service contexts</h2>
+          <div class="tablewrap">
+            <table><thead><tr><th>Service</th><th>Environment</th><th>Exposure</th><th>Impact</th><th>Controls</th><th>Owner</th></tr></thead><tbody id="contextrows"></tbody></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="submit" hidden>
+      <article>
+        <p class="eyebrow">MANUAL SUBMISSION</p>
+        <h2>Submit a release manifest</h2>
+        <p class="muted">Requires the CI key. The manifest must match the <a href="/docs#/assessments" target="_blank" rel="noopener">API schema</a> and carry Trivy, Semgrep and Gitleaks evidence for the exact artifact digest. Sample manifests live in <code>examples/</code>.</p>
+        <form id="submitform">
+          <input type="file" id="manifest" accept="application/json,.json" aria-label="Manifest file">
+          <button>Run assessment</button>
+        </form>
+        <textarea id="manifesttext" rows="6" placeholder="…or paste manifest JSON here" aria-label="Manifest JSON"></textarea>
+        <pre id="result"></pre>
+      </article>
+    </section>
+
+    <footer>ReleaseGuard · Deterministic context-aware baseline · Scores are decision support, not a guarantee that no vulnerabilities exist.</footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

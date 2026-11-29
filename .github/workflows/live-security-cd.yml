@@ -12,6 +12,9 @@ permissions:
 concurrency:
   group: live-security-cd-${{ github.ref }}
   cancel-in-progress: false
+defaults:
+  run:
+    working-directory: releaseguard_v2
 jobs:
   live-gate:
     if: github.ref == 'refs/heads/main'
@@ -25,12 +28,14 @@ jobs:
       SEMGREP_IMAGE: semgrep/semgrep:1.177.0
       GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.24.3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: releaseguard_v2/requirements*.txt
       - name: CI tests
         run: |
           pip install -r requirements-dev.txt
@@ -38,6 +43,7 @@ jobs:
       - name: Snapshot exact workload source and build immutable image archive
         run: |
           mkdir -p build/source build/reports
+          # git archive is relative to this working directory (releaseguard_v2/).
           git archive "$GITHUB_SHA" demo_service security | tar -x -C build/source
           docker build --pull -t releaseguard-checkout:ci build/source/demo_service
           docker image inspect --format '{{.Id}}' releaseguard-checkout:ci > build/image-id.txt
@@ -64,17 +70,17 @@ jobs:
           bash scripts/live_deploy.sh
       - name: Publish sanitized decision and deployment evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: live-gate-evidence
           if-no-files-found: warn
           path: |
-            build/decision.json
-            build/image-id.txt
-            build/checkout.sha256
-            build/deployment-health.json
-            build/verification.txt
-            build/gate.log
+            releaseguard_v2/build/decision.json
+            releaseguard_v2/build/image-id.txt
+            releaseguard_v2/build/checkout.sha256
+            releaseguard_v2/build/deployment-health.json
+            releaseguard_v2/build/verification.txt
+            releaseguard_v2/build/gate.log
       - name: Summarize live gate
         if: always()
         run: |

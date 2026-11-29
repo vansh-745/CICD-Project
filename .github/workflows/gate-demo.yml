@@ -1,21 +1,31 @@
 name: CD - reproducible gate and deployment evaluation
 on:
   push:
+    paths: ['releaseguard_v2/**', '.github/workflows/gate-demo.yml']
   pull_request:
+    paths: ['releaseguard_v2/**', '.github/workflows/gate-demo.yml']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: cd-demo-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: releaseguard_v2
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: releaseguard_v2/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
       - name: Build actual checkout workload once
@@ -23,10 +33,10 @@ jobs:
           python -m scripts.pipeline build
           cd build
           sha256sum checkout.pyz > checkout.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: checkout-artifact
-          path: build/
+          path: releaseguard_v2/build/
           if-no-files-found: error
   gate-and-deploy:
     needs: build
@@ -37,17 +47,19 @@ jobs:
       matrix:
         scenario: [allow, review, approved, block, missing, secret, tampered, unavailable]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: releaseguard_v2/requirements*.txt
       - run: pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: checkout-artifact
-          path: build
+          path: releaseguard_v2/build
       - name: Verify downloaded artifact checksum
         run: cd build && sha256sum -c checkout.sha256
       - name: Assess, verify, conditionally deploy and health-check
@@ -60,21 +72,26 @@ jobs:
           SCENARIO: ${{ matrix.scenario }}
         run: |
           echo "## Scenario: $SCENARIO" >> "$GITHUB_STEP_SUMMARY"
-          if test -f .pipeline/summary.json; then
-            echo '```json' >> "$GITHUB_STEP_SUMMARY"
-            cat .pipeline/summary.json >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if test -f ".pipeline/$SCENARIO/result.json"; then
+            python - "$SCENARIO" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          r = json.load(open(f".pipeline/{sys.argv[1]}/result.json"))
+          print("| Field | Value |\n|---|---|")
+          for k in ("decision", "risk", "assess_exit", "verify_exit", "deployed", "passed"):
+              print(f"| {k} | {r.get(k)} |")
+          print("\n```json\n" + json.dumps(r, indent=2) + "\n```")
+          PY
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: gate-${{ matrix.scenario }}
           path: |
-            .pipeline/${{ matrix.scenario }}/result.json
-            .pipeline/${{ matrix.scenario }}/decision.json
-            .pipeline/${{ matrix.scenario }}/audit.json
-            .pipeline/${{ matrix.scenario }}/alerts.json
-            .pipeline/${{ matrix.scenario }}/workload.log
-            .pipeline/${{ matrix.scenario }}/gate.log
+            releaseguard_v2/.pipeline/${{ matrix.scenario }}/result.json
+            releaseguard_v2/.pipeline/${{ matrix.scenario }}/decision.json
+            releaseguard_v2/.pipeline/${{ matrix.scenario }}/audit.json
+            releaseguard_v2/.pipeline/${{ matrix.scenario }}/alerts.json
+            releaseguard_v2/.pipeline/${{ matrix.scenario }}/workload.log
+            releaseguard_v2/.pipeline/${{ matrix.scenario }}/gate.log
           include-hidden-files: true
           if-no-files-found: warn

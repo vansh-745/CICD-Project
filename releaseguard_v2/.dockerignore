@@ -6,6 +6,9 @@
 data
 reports
 examples
+tests
+docs
 **/__pycache__
 .pytest_cache
 build
+.pipeline

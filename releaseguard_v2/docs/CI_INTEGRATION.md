@@ -2,6 +2,8 @@
 
 ## Three GitHub Actions workflows
 
+All three live in the repository-root `.github/workflows/` and set `defaults.run.working-directory: releaseguard_v2`. Artifact upload and download paths are given relative to the repository root.
+
 | File | Trigger | Contract |
 |---|---|---|
 | `test.yml` | push / PR / manual | Tests, research replay, JS syntax check and report upload |
@@ -14,11 +16,11 @@ The synthetic workflow is an automated acceptance test: expected refusals pass t
 
 - `python -m releaseguard.cli assess MANIFEST --output decision.json`: 0 ALLOW, 3 REVIEW, 4 BLOCK, 10 invalid input/API/network.
 - `python -m releaseguard.cli verify decision.json MANIFEST --artifact PATH`: 0 verified, 5 denied (including actual bytes mismatch), 10 invalid input/API/network. `--artifact` is mandatory. The gate binds digest, service, environment, run ID, commit, policy/context/intelligence hashes and expiry. A score-only REVIEW can be verified after approval. Verification is not a durable deployment token; perform it immediately before deployment and control the artifact directory against concurrent writes.
-- `python -m releaseguard.cli refresh MANIFEST`: refresh snapshot from CISA KEV and FIRST EPSS. Run in a trusted context; missing CVE scores or stale EPSS dates hold the release. KEV's cumulative catalog publication timestamp can be old when unchanged; retrieval freshness is what matters.
+- `python -m releaseguard.cli refresh MANIFEST`: refresh the snapshot from CISA KEV and FIRST EPSS. `RG_KEV_URL` and `RG_EPSS_URL` override the endpoints (for example the gate's `/mock/...` routes in demo mode); a snapshot from any non-official endpoint is stamped `mode: demo` and refused unless `RG_DEMO=1`. Run in a trusted context; missing CVE scores or stale EPSS dates hold the release. KEV's cumulative catalog publication timestamp can be old when unchanged; retrieval freshness is what matters.
 
 ## Live evidence assumptions
 
-The live workflow scans the checked-out workload's source and the exact image archive produced by the same runner. Source and image provenance are assumed to be protected by trusted checkout, workflow, runner and job scope; the helper computes file SHA-256 and validates scan shapes. The `integrity=verified` in this isolated lab means trusted local chain of custody and bytes check, **not** Cosign/signature verification. Reports are not cryptographically authenticated. The Semgrep policy is three illustrative checked-in rules, not comprehensive coverage. Gitleaks scans current workload source rather than all repository history. Trivy uses a remote vulnerability database. Only sanitized decisions and deployment evidence are uploaded in live CI; raw scanner reports stay in the ephemeral runner. The image ID is not a registry manifest digest; a real registry-based release should verify and deploy an OCI digest with signed provenance.
+The live workflow scans the checked-out workload's source and the exact image archive produced by the same runner. The workload image is based on `python:3.13-alpine`, which keeps the OS package set small. On a Debian base, many unfixed CVEs and Debian `TEMP-` identifiers have no EPSS score, so the gate would correctly hold the release for review. Source and image provenance are assumed to be protected by trusted checkout, workflow, runner and job scope; the helper computes file SHA-256 and validates scan shapes. The `integrity=verified` in this isolated lab means trusted local chain of custody and bytes check, **not** Cosign/signature verification. Reports are not cryptographically authenticated. The Semgrep policy is three illustrative checked-in rules, not comprehensive coverage. Gitleaks scans current workload source rather than all repository history. Trivy uses a remote vulnerability database. Only sanitized decisions and deployment evidence are uploaded in live CI; raw scanner reports stay in the ephemeral runner. The image ID is not a registry manifest digest; a real registry-based release should verify and deploy an OCI digest with signed provenance.
 
 Tool references: [Trivy archive mode](https://trivy.dev/docs/latest/guide/target/container_image/), [Semgrep CLI](https://semgrep.dev/docs/cli-reference), [Gitleaks CLI](https://github.com/gitleaks/gitleaks), [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [FIRST EPSS](https://www.first.org/epss/api), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
 

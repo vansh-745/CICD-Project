@@ -36,6 +36,10 @@ def process(cmd,log,env=None):
                 try: p.wait(timeout=5)
                 except subprocess.TimeoutExpired: p.kill(); p.wait()
 
+def git_sha():
+    try: return subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True,check=True).stdout.strip() or None
+    except (OSError,subprocess.CalledProcessError): return None
+
 def cli(*args):
     return subprocess.run([sys.executable,'-m','releaseguard.cli',*map(str,args)],check=False).returncode
 
@@ -52,10 +56,11 @@ def run(case,artifact,output):
     seed(os.environ['RG_INTEL']); gateport=port(); os.environ['RG_URL']=f'http://127.0.0.1:{gateport}'
     kwargs={'run_id':f"{os.getenv('GITHUB_RUN_ID','local')}-{os.getenv('GITHUB_RUN_ATTEMPT','1')}-{case}"}
     if case in ('review','approved','block'): kwargs['environment']='production'
-    if case=='block': kwargs.update(severity=9.8,cve='CVE-2099-10002')
+    if case=='block': kwargs['cve']='CVE-2023-44487'  # CISA KEV-listed HTTP/2 Rapid Reset
     if case=='missing': kwargs['missing']=True
     if case=='secret': kwargs['secret']=True
-    m=manifest(**kwargs); m['digest']=digest(artifact); m['commit']=os.getenv('GITHUB_SHA','local-demo-build')
+    m=manifest(**kwargs); m['digest']=digest(artifact); m['commit']=os.getenv('GITHUB_SHA') or git_sha() or m['commit']
+    m['labels'].update(artifact=artifact.name,pipeline='github-actions' if os.getenv('GITHUB_ACTIONS') else 'local'); m['labels'].pop('image',None)
     for s in m['scans']: s['digest']=m['digest']
     mf=output/'manifest.json'; df=output/'decision.json'; mf.write_text(json.dumps(m,indent=2))
     report={'case':case,'artifact_sha256':m['digest'],'mode':'synthetic scanner evidence; real artifact, HTTP gate and local process deployment','deployed':False,'health':None}
@@ -66,7 +71,7 @@ def run(case,artifact,output):
             report['verify_exit']=None; return
         d=json.loads(df.read_text()); report['decision']=d['status']; report['risk']=d['risk']
         if case=='approved':
-            req=urllib.request.Request(os.environ['RG_URL']+'/api/assessments/'+d['id']+'/approve',data=json.dumps({'justification':'Synthetic evaluation reviewer authorized this risk.'}).encode(),headers={'Authorization':'Bearer '+os.environ['RG_REVIEWER_KEY'],'Content-Type':'application/json'})
+            req=urllib.request.Request(os.environ['RG_URL']+'/api/v1/assessments/'+d['id']+'/approve',data=json.dumps({'justification':'AppSec reviewed CVE-2024-6387: exploit needs exposed sshd, not present in this workload (SEC-2207).'}).encode(),headers={'Authorization':'Bearer '+os.environ['RG_REVIEWER_KEY'],'Content-Type':'application/json'})
             with urllib.request.urlopen(req,timeout=5) as r: report['approval']=json.load(r)
         target=artifact
         if case=='tampered':
@@ -84,10 +89,10 @@ def run(case,artifact,output):
     if case=='unavailable': assess_and_deploy()
     else:
         with process([sys.executable,'-m','uvicorn','releaseguard.api:app','--host','127.0.0.1','--port',str(gateport)],output/'gate.log') as gate:
-            probe(os.environ['RG_URL']+'/api/health',gate); assess_and_deploy()
+            probe(os.environ['RG_URL']+'/api/v1/health',gate); assess_and_deploy()
             # Capture actual audit and alerts from gate, without storing raw secret reports.
             for endpoint in ('audit','alerts'):
-                req=urllib.request.Request(os.environ['RG_URL']+'/api/'+endpoint,headers={'Authorization':'Bearer '+os.environ['RG_READER_KEY']})
+                req=urllib.request.Request(os.environ['RG_URL']+'/api/v1/'+endpoint,headers={'Authorization':'Bearer '+os.environ['RG_READER_KEY']})
                 with urllib.request.urlopen(req,timeout=5) as r: (output/(endpoint+'.json')).write_text(json.dumps(json.load(r),indent=2))
     actual=(report['assess_exit'],report['verify_exit'],report['deployed']); report['passed']=actual==expected and (not report['deployed'] or report['health']['status']=='ok') and (report['deployed'] or not (output/'workload.log').exists())
     (output/'result.json').write_text(json.dumps(report,indent=2)); print(json.dumps(report,indent=2))

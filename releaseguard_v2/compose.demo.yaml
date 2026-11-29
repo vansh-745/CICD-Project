@@ -1,0 +1,17 @@
+# One-command demo: realistic seeded history, mock FIRST EPSS / CISA KEV / Slack endpoints.
+#   docker compose -f compose.demo.yaml up --build   ->  http://127.0.0.1:8000
+# Demo keys are public on purpose. Never expose this container beyond localhost.
+services:
+  demo:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      RG_DEMO: "1"
+      RG_DEMO_SEED: "1"
+      RG_CI_KEY: local-ci-demo-key
+      RG_REVIEWER_KEY: local-review-demo-key
+      RG_READER_KEY: local-read-demo-key
+    volumes:
+      - demo-data:/app/data
+volumes:
+  demo-data:

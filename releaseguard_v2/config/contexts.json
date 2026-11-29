@@ -1,1 +1,90 @@
-{"checkout":{"development":{"exposure":0.1,"impact":0.3,"control":0,"owner":"Payments"},"staging":{"exposure":0.4,"impact":0.5,"control":0.2,"owner":"Payments"},"production":{"exposure":1,"impact":1,"control":0,"owner":"Payments"}},"internal-api":{"development":{"exposure":0,"impact":0.2,"control":0.3,"owner":"Platform"},"production":{"exposure":0.2,"impact":0.6,"control":0.4,"owner":"Platform"}}}
+{
+  "checkout": {
+    "development": {
+      "exposure": 0.1,
+      "impact": 0.3,
+      "control": 0,
+      "owner": "Payments"
+    },
+    "staging": {
+      "exposure": 0.4,
+      "impact": 0.5,
+      "control": 0.2,
+      "owner": "Payments"
+    },
+    "production": {
+      "exposure": 1,
+      "impact": 1,
+      "control": 0,
+      "owner": "Payments"
+    }
+  },
+  "internal-api": {
+    "development": {
+      "exposure": 0,
+      "impact": 0.2,
+      "control": 0.3,
+      "owner": "Platform"
+    },
+    "production": {
+      "exposure": 0.2,
+      "impact": 0.6,
+      "control": 0.4,
+      "owner": "Platform"
+    },
+    "staging": {
+      "exposure": 0.1,
+      "impact": 0.4,
+      "control": 0.4,
+      "owner": "Platform"
+    }
+  },
+  "storefront-web": {
+    "development": {
+      "exposure": 0.1,
+      "impact": 0.2,
+      "control": 0.1,
+      "owner": "Web Experience"
+    },
+    "staging": {
+      "exposure": 0.5,
+      "impact": 0.4,
+      "control": 0.3,
+      "owner": "Web Experience"
+    },
+    "production": {
+      "exposure": 1,
+      "impact": 0.7,
+      "control": 0.4,
+      "owner": "Web Experience"
+    }
+  },
+  "payments-api": {
+    "staging": {
+      "exposure": 0.3,
+      "impact": 0.6,
+      "control": 0.3,
+      "owner": "Payments"
+    },
+    "production": {
+      "exposure": 0.6,
+      "impact": 1,
+      "control": 0.3,
+      "owner": "Payments"
+    }
+  },
+  "notifications-worker": {
+    "staging": {
+      "exposure": 0,
+      "impact": 0.2,
+      "control": 0.4,
+      "owner": "Messaging"
+    },
+    "production": {
+      "exposure": 0.1,
+      "impact": 0.4,
+      "control": 0.5,
+      "owner": "Messaging"
+    }
+  }
+}

@@ -12,10 +12,10 @@ trap cleanup EXIT
 python -m uvicorn releaseguard.api:app --host 127.0.0.1 --port 8000 > build/gate.log 2>&1 &
 gate_pid=$!
 for i in {1..40}; do
-  if curl -fsS http://127.0.0.1:8000/api/health >/dev/null 2>&1; then break; fi
+  if curl -fsS http://127.0.0.1:8000/api/v1/health >/dev/null 2>&1; then break; fi
   kill -0 "$gate_pid"; sleep 1
 done
-curl -fsS http://127.0.0.1:8000/api/health >/dev/null
+curl -fsS http://127.0.0.1:8000/api/v1/health >/dev/null
 # REVIEW/BLOCK/network failure = nonzero; no deployment. No continue-on-error.
 python -m releaseguard.cli assess build/manifest.json --output build/decision.json
 sha256sum -c build/checkout.sha256

@@ -1,3 +1,5 @@
+# Clean gate, no demo data:   cp .env.example .env  (replace the keys)  &&  docker compose up --build
+# Populated demo dashboard:   docker compose -f compose.demo.yaml up --build
 services:
   gate:
     build: .
@@ -7,7 +9,9 @@ services:
       RG_REVIEWER_KEY: ${RG_REVIEWER_KEY:?set RG_REVIEWER_KEY}
       RG_READER_KEY: ${RG_READER_KEY:?set RG_READER_KEY}
       RG_DEMO: ${RG_DEMO:-0}
+      RG_DEMO_SEED: ${RG_DEMO_SEED:-0}
     volumes:
       - gate-data:/app/data
+    restart: unless-stopped
 volumes:
   gate-data:

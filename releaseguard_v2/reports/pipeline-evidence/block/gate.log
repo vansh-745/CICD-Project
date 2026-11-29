@@ -1,13 +1,13 @@
-INFO:     Started server process [2759]
+INFO:     Started server process [3042]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:42949 (Press CTRL+C to quit)
-INFO:     127.0.0.1:50254 - "GET /api/health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50270 - "POST /api/assessments HTTP/1.1" 201 Created
-INFO:     127.0.0.1:50282 - "POST /api/assessments/60bfcf33-00df-4929-bbaf-c47cec2ff1bd/verify HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50288 - "GET /api/audit HTTP/1.1" 200 OK
-INFO:     127.0.0.1:50292 - "GET /api/alerts HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://127.0.0.1:47955 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51452 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51466 - "POST /api/v1/assessments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51476 - "POST /api/v1/assessments/119cce5c-fc30-4806-8c63-fee75230b876/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51486 - "GET /api/v1/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51492 - "GET /api/v1/alerts HTTP/1.1" 200 OK
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-INFO:     Finished server process [2759]
+INFO:     Finished server process [3042]

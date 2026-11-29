@@ -1,6 +1,6 @@
 {
   "case": "allow",
-  "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+  "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
   "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
   "deployed": true,
   "health": {
@@ -10,7 +10,7 @@
   },
   "assess_exit": 0,
   "decision": "ALLOW",
-  "risk": 38.5,
+  "risk": 38.8775,
   "verify_exit": 0,
   "passed": true
 }

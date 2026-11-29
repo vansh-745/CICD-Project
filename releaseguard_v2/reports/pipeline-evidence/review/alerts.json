@@ -2,13 +2,14 @@
   {
     "id": 1,
     "delivered": false,
-    "decision_id": "c8afefa3-1fec-49ce-986b-1f11425cddf8",
+    "created_at": "2026-11-27T10:47:51.881947+00:00",
+    "decision_id": "b5f4d4ac-cc6e-4b99-94d5-61ff3ba01fdb",
     "environment": "production",
     "owner": "Payments",
     "reasons": [
       "RISK_REVIEW"
     ],
-    "risk": 74.0,
+    "risk": 74.3775,
     "service": "checkout",
     "status": "REVIEW"
   }

@@ -2,13 +2,14 @@
   {
     "id": 1,
     "delivered": false,
-    "decision_id": "60bfcf33-00df-4929-bbaf-c47cec2ff1bd",
+    "created_at": "2026-11-27T10:47:54.202635+00:00",
+    "decision_id": "119cce5c-fc30-4806-8c63-fee75230b876",
     "environment": "production",
     "owner": "Payments",
     "reasons": [
       "KEV_EXPOSED_PRODUCTION"
     ],
-    "risk": 96.9,
+    "risk": 91.115,
     "service": "checkout",
     "status": "BLOCK"
   }

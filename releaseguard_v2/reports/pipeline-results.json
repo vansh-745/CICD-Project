@@ -1,7 +1,7 @@
 [
   {
     "case": "allow",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": true,
     "health": {
@@ -11,25 +11,25 @@
     },
     "assess_exit": 0,
     "decision": "ALLOW",
-    "risk": 38.5,
+    "risk": 38.8775,
     "verify_exit": 0,
     "passed": true
   },
   {
     "case": "review",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": false,
     "health": null,
     "assess_exit": 3,
     "decision": "REVIEW",
-    "risk": 74.0,
+    "risk": 74.3775,
     "verify_exit": 5,
     "passed": true
   },
   {
     "case": "approved",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": true,
     "health": {
@@ -39,43 +39,43 @@
     },
     "assess_exit": 3,
     "decision": "REVIEW",
-    "risk": 74.0,
+    "risk": 74.3775,
     "approval": {
-      "decision_id": "c3653272-d798-4bdd-9dca-fd46e1d7cff9",
+      "decision_id": "3539e4ab-b77b-4f46-bb14-aa96fd02b48f",
       "actor": "reviewer",
-      "justification": "Synthetic evaluation reviewer authorized this risk.",
-      "expires_at": "2026-11-26T19:10:24.845556+00:00"
+      "justification": "AppSec reviewed CVE-2024-6387: exploit needs exposed sshd, not present in this workload (SEC-2207).",
+      "expires_at": "2026-11-27T11:02:53.021328+00:00"
     },
     "verify_exit": 0,
     "passed": true
   },
   {
     "case": "block",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": false,
     "health": null,
     "assess_exit": 4,
     "decision": "BLOCK",
-    "risk": 96.9,
+    "risk": 91.115,
     "verify_exit": 5,
     "passed": true
   },
   {
     "case": "missing",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": false,
     "health": null,
     "assess_exit": 3,
     "decision": "REVIEW",
-    "risk": 38.5,
+    "risk": 38.8775,
     "verify_exit": 5,
     "passed": true
   },
   {
     "case": "secret",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": false,
     "health": null,
@@ -87,19 +87,19 @@
   },
   {
     "case": "tampered",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": false,
     "health": null,
     "assess_exit": 0,
     "decision": "ALLOW",
-    "risk": 38.5,
+    "risk": 38.8775,
     "verify_exit": 5,
     "passed": true
   },
   {
     "case": "unavailable",
-    "artifact_sha256": "sha256:2424ccbe95e609b41378a27a441280c5e73539429d7ab4b3c2fd40018be1de14",
+    "artifact_sha256": "sha256:d6036fc4cee3cde9196257f19fbd2dd6f5391d5f9ff9ca7f71f978a9ddef6775",
     "mode": "synthetic scanner evidence; real artifact, HTTP gate and local process deployment",
     "deployed": false,
     "health": null,

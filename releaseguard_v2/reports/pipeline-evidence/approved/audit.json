@@ -4,41 +4,41 @@
     {
       "seq": 3,
       "actor": "ci",
-      "at": "2026-11-26T18:55:25.806680+00:00",
+      "at": "2026-11-27T10:47:53.203955+00:00",
       "data": {
         "allowed": true,
-        "id": "c3653272-d798-4bdd-9dca-fd46e1d7cff9"
+        "id": "3539e4ab-b77b-4f46-bb14-aa96fd02b48f"
       },
       "event": "VERIFY",
-      "previous": "0c75d24279d10e4e8ad9f66fee52b1cc09dfada252481e5b25e035f8805f4f9a",
-      "hash": "316c3adf06c4aab9ad9fcc448132476782d3df04b86c8be9095f6de286604e6d"
+      "previous": "0fa2044c3dbb910602e042f53128fc7820eec73d3eb50fff9c7ae5e6cbfbef12",
+      "hash": "14ac42a5f3f69645d62186146b62578832ee8bc900e6ca7a621eb49444a9e7b2"
     },
     {
       "seq": 2,
       "actor": "reviewer",
-      "at": "2026-11-26T18:55:24.845847+00:00",
+      "at": "2026-11-27T10:47:53.021403+00:00",
       "data": {
         "actor": "reviewer",
-        "decision_id": "c3653272-d798-4bdd-9dca-fd46e1d7cff9",
-        "expires_at": "2026-11-26T19:10:24.845556+00:00",
-        "justification": "Synthetic evaluation reviewer authorized this risk."
+        "decision_id": "3539e4ab-b77b-4f46-bb14-aa96fd02b48f",
+        "expires_at": "2026-11-27T11:02:53.021328+00:00",
+        "justification": "AppSec reviewed CVE-2024-6387: exploit needs exposed sshd, not present in this workload (SEC-2207)."
       },
       "event": "APPROVE",
-      "previous": "c0f2501194ecbbe09907bcf269e8ea3f67cefccd7f54ec60217601f3408dfb27",
-      "hash": "0c75d24279d10e4e8ad9f66fee52b1cc09dfada252481e5b25e035f8805f4f9a"
+      "previous": "526d6aa147c610795fffa359d6e37f1a9616a7e206807ba8ad5ad2dce04a06d1",
+      "hash": "0fa2044c3dbb910602e042f53128fc7820eec73d3eb50fff9c7ae5e6cbfbef12"
     },
     {
       "seq": 1,
       "actor": "ci",
-      "at": "2026-11-26T18:55:24.689652+00:00",
+      "at": "2026-11-27T10:47:52.988844+00:00",
       "data": {
-        "hash": "d10129ec1d26bb5ecb326131a79a6684a6a81602eb70249a493dfcc2bea9c503",
-        "id": "c3653272-d798-4bdd-9dca-fd46e1d7cff9",
+        "hash": "da9254845244aff734900c1b9e9f2a6d35c5e1b2c0b8c55e672d8a8a48de9ea1",
+        "id": "3539e4ab-b77b-4f46-bb14-aa96fd02b48f",
         "status": "REVIEW"
       },
       "event": "ASSESS",
       "previous": "0000000000000000000000000000000000000000000000000000000000000000",
-      "hash": "c0f2501194ecbbe09907bcf269e8ea3f67cefccd7f54ec60217601f3408dfb27"
+      "hash": "526d6aa147c610795fffa359d6e37f1a9616a7e206807ba8ad5ad2dce04a06d1"
     }
   ]
 }

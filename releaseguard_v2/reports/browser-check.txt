@@ -1,1 +1,5 @@
-Static dashboard routes tested by pytest; JavaScript syntax passed node --check. Browser automation attempted: Playwright's bundled browser was missing, and installed system Chromium blocked localhost navigation by administrator policy. No visual browser test or screenshot is claimed.
+Dashboard checked in headless Google Chrome (Playwright) against a gate started with RG_DEMO=1 RG_DEMO_SEED=1:
+- Login with the demo reviewer key; /api/v1/session reports role "reviewer".
+- Overview: 14 seeded assessments across 5 services and 3 environments, filters, risk bars, decision inspector with labels, findings (CVE links, CVSS/EPSS/KEV badges, fix guidance), evidence hashes and the approval form.
+- Alerts (Slack delivery state), Audit trail (hash chain valid), Threat intel (demo snapshot from mock FIRST/CISA sources), Policy & context, and Assess release views.
+- Viewports 1440x1000 and 400x860 (mobile layout). No JavaScript errors in the console.

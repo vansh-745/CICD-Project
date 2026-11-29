@@ -1,6 +1,6 @@
 """Pure, deterministic assessment. No external network calls."""
 from datetime import datetime, timezone, timedelta
-from typing import Literal
+from typing import Annotated, Literal
 from pydantic import BaseModel, Field, ConfigDict
 import hashlib, json, re
 
@@ -20,6 +20,8 @@ class Finding(Strict):
     kind: Literal['vulnerability','code','secret'] = 'vulnerability'
     source: str = 'manual'
     fix: str = ''
+    title: str = Field(default='', max_length=300)
+    reference: str = Field(default='', max_length=500)
 class Scan(Strict):
     tool: Literal['trivy','semgrep','gitleaks']
     digest: str = Field(pattern=r'^sha256:[a-f0-9]{64}$')
@@ -34,6 +36,8 @@ class Release(Strict):
     digest: str = Field(pattern=r'^sha256:[a-f0-9]{64}$')
     integrity: Literal['verified','invalid','unknown'] = 'unknown'
     evidence_mode: Literal['live','synthetic'] = 'live'
+    # Free-form provenance shown in the dashboard (repository, ref, image, actor...). Not used for scoring.
+    labels: dict[Annotated[str, Field(min_length=1, max_length=64)], Annotated[str, Field(max_length=300)]] = Field(default_factory=dict, max_length=20)
     scans: list[Scan] = Field(max_length=12)
 class Policy(Strict):
     version: str
