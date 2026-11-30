@@ -154,6 +154,7 @@ For a score-only REVIEW, a reviewer approves the original decision and CI verifi
 ```bash
 python -m pytest -q
 python -m scripts.evaluate
+python -m scripts.calibrate   # weight fit + sensitivity analysis (synthetic rubric labels)
 ```
 
 The `reports/` folder holds executed outputs:

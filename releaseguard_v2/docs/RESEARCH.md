@@ -18,3 +18,16 @@ Use time-stamped public FIRST EPSS and CISA KEV, historical CVE/CVSS metadata, a
 The included dataset is a small smoke test with authored labels, not external validation. It pairs real CVE identifiers and CVSS v3.1 base scores (and real CISA KEV membership) with frozen demo EPSS values and synthetic deployment contexts. Real feeds are supported via snapshot updater but not included as a historical research dataset. ML is a future extension: use calibrated logistic regression or gradient boosting only with sufficient time-stamped labeled outcomes, then compare against this transparent baseline. No ML output may bypass a hard policy.
 
 Sources: NIST SSDF SP 800-218 (https://csrc.nist.gov/pubs/sp/800/218/final), FIRST CVSS (https://www.first.org/cvss/v4.0/user-guide), FIRST EPSS (https://www.first.org/epss/), CISA KEV (https://www.cisa.gov/known-exploited-vulnerabilities-catalog), SLSA (https://slsa.dev/). Research gaps are proposed investigation opportunities, not a claim of absolute novelty.
+
+## Calibration and sensitivity (`python -m scripts.calibrate`)
+
+There is no trained model in the gate: the weights are hand-set so every decision is explainable. `scripts/calibrate.py` checks them against an *independent* multiplicative risk-matrix rubric over 1,128 rows (8 real CVEs x 14 service contexts x seeded jitter; hard-rule cases excluded). Results are in `reports/calibration.json`.
+
+| | Agreement on 30% held-out rows |
+|---|---|
+| Hand-set weights (30/25/20/25/-15) | 76.4% (6 unsafe auto-allows) |
+| Two fitted logistic heads | 90.6% |
+
+Findings: fitted weights put roughly twice the relative weight on exploit likelihood (T) as the hand-set formula does against severity (S); decisions are most sensitive to the severity weight (15-19% change at +/-20%) and least to controls (2-3%). Only 33 of 1,128 rows are BLOCK, so block-class accuracy is poorly measured.
+
+**Caveat:** labels are synthetic rubric output, not analyst or incident data. Agreement shows approximation of that rubric only. Before changing production weights, collect real reviewer outcomes, split by time, and re-fit. The gate weights were deliberately left unchanged.

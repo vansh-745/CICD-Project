@@ -1,0 +1,49 @@
+{
+  "dataset": "1128 synthetic rubric-labelled rows (8 real CVEs x 14 service contexts x jitter); not analyst or incident data",
+  "label_distribution": {
+    "ALLOW": 663,
+    "REVIEW": 432,
+    "BLOCK": 33
+  },
+  "train": 789,
+  "test": 339,
+  "hand_weights": {
+    "agreement_test": 0.764,
+    "unsafe_auto_allows_test": 6,
+    "agreement_all": 0.7926
+  },
+  "fitted_logistic": {
+    "agreement_test": 0.9056,
+    "weights": {
+      "review_or_worse": {
+        "S": 4.366,
+        "T": 9.159,
+        "E": 3.693,
+        "B": 3.15,
+        "C": -1.85,
+        "bias": -8.017
+      },
+      "block": {
+        "S": 0.881,
+        "T": 2.231,
+        "E": 1.334,
+        "B": 0.908,
+        "C": -1.552,
+        "bias": -5.507
+      }
+    }
+  },
+  "sensitivity_decisions_changed": {
+    "Sx0.8": 0.1525,
+    "Sx1.2": 0.1941,
+    "Tx0.8": 0.0301,
+    "Tx1.2": 0.0293,
+    "Ex0.8": 0.0346,
+    "Ex1.2": 0.0461,
+    "Bx0.8": 0.07,
+    "Bx1.2": 0.086,
+    "Cx0.8": 0.0275,
+    "Cx1.2": 0.023
+  },
+  "limitation": "Labels are produced by an authored rubric; agreement shows approximation of that rubric only. Retrain on real reviewer outcomes before any tuning claim."
+}
